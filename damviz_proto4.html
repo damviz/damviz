@@ -114,14 +114,26 @@
         "opacity": 0.8
     };
 
+    const tehri_fps = L.geoJSON(tehri_fps_LL_GeoJSONData, {
+        style: StyleS
+    });
+        const tehri_fpm = L.geoJSON(tehri_fpm_LL_GeoJSONData, {
+        style: StyleM
+    });
     const tehri_fpl = L.geoJSON(tehri_fpl_LL_GeoJSONData, {
         style: StyleL
+    });
+
+    const centroids = L.geoJSON(centroids_LL_GeoJSONData, {
+        style: function(feature) { return feature.properties}
+    }).bindTooltip(function (layer) {
+        return layer.feature.properties.name;
     });
 
     const map = L.map("map", {
         center: [30.43, 78.44],
         zoom: 8,
-        layers: [esri, tehri_fpl]
+        layers: [esri, tehri_fps, centroids]
     });
 
     const baseMaps = {
@@ -148,6 +160,8 @@
     */
 
     const overlays = {
+        "Tehri (small)": tehri_fps,
+        "Tehri (medium)": tehri_fpm,
         "Tehri (large)": tehri_fpl
     };
 
