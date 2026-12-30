@@ -97,16 +97,6 @@
         token: accessToken
     });
 
-    const map = L.map("map", {
-        center: [30.43, 78.44],
-        zoom: 8,
-        layers: [esri]
-    });
-
-    const baseMaps = {
-        "ESRI": esri
-    };
-
     // load dam data and display on map
     let StyleS = {
         "color": "#00447B",
@@ -124,7 +114,22 @@
         "opacity": 0.8
     };
 
+    const tehri_fpl = L.geoJSON(tehri_fpl_LL_GeoJSONData, {
+        style: StyleL
+    });
+
+    const map = L.map("map", {
+        center: [30.43, 78.44],
+        zoom: 8,
+        layers: [esri, tehri_fpl]
+    });
+
+    const baseMaps = {
+        "ESRI": esri
+    };
+
     //L.geoJSON(centroids_LL_GeoJSONData).addTo(map);
+    /*
     L.geoJSON(centroids_LL_GeoJSONData, {
         style: function(feature) { return feature.properties}
     }).bindTooltip(function (layer) {
@@ -140,8 +145,13 @@
     L.geoJSON(tehri_fpl_LL_GeoJSONData, {
         style: StyleL
     }).addTo(map);
+    */
 
-      L.control.layers(baseMaps).addTo(map);
+    const overlays = {
+        "Tehri (large)": tehri_fpl
+    };
+
+    L.control.layers(baseMaps, overlays).addTo(map);
 
     </script>
 </body>

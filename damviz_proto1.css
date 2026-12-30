@@ -17,6 +17,7 @@ html, body, #map {
 .leaflet-control-zoom { position: absolute; top: 70px }
 .leaflet-control-scale { margin-bottom: 0 !important; }
 .leaflet-control-attribution { margin-bottom: 0 !important; }
+.leaflet-control-layers { top: 70px }
 
 /*Custom Bootstrap CSS*/
 .navbar-dark .navbar-nav .nav-link {
