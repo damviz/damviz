@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Switch between basemap layers (Control.Layers)</title>
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+    <!-- Load Esri Leaflet from CDN -->
+    <script src="https://unpkg.com/esri-leaflet@3.0.19/dist/esri-leaflet.js"></script>
+
+    <!-- Load Esri Leaflet Vector from CDN -->
+    <script src="https://unpkg.com/esri-leaflet-vector@5.0.0/dist/esri-leaflet-vector.js" crossorigin=""></script>
+    <style>
+      html,
+      body,
+      #map {
+        padding: 0;
+        margin: 0;
+        height: 100%;
+        width: 100%;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        color: #323232;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+    <script>
+      const accessToken = "AAPTawnMbWeGjwxatmDwe0nJYvQ..51Dlfg7vuaTFIGhN6Fo57locClDeuObDHqyG1S4NHwGga4ENCuYHcK46xazTUFleC7iPOCY3vVCMnsyDwtm1Wij3oWbL_S3BEfhFBiNX9c1ATOzOAUyk2WSY7A4ZglW94xqrGpaBbeMF1fexTw_wcvPo3Nh31b-JPR8_AmGS6rNkmyPXpbbG6NGlu_h6oYzCiIlTzZe9yd0tVIwFuDyNcNVdINI-Qn2klANHEjbCOQRUnjk55tcR59m2oTqbfRszqRRNReg.AT1_M1h5z9NS";
+
+      const gray = L.esri.Vector.vectorBasemapLayer("arcgis/light-gray", {
+        token: accessToken
+      });
+
+      const states = L.esri.featureLayer({
+        url: "https://sampleserver6.arcgisonline.com/arcgis/rest/services/Census/MapServer/3",
+        style: function () {
+          return { color: "#bada55", weight: 2 };
+        }
+      });
+
+      const map = L.map("map", {
+        center: [42.6852048, -80.8372464],
+        zoom: 7,
+        layers: [gray, states]
+      });
+
+      const baseLayers = {
+        Grayscale: gray,
+        Newspaper: L.esri.Vector.vectorBasemapLayer("arcgis/newspaper", {
+          token: accessToken
+        })
+      };
+
+      const overlays = {
+        "U.S. States": states
+      };
+
+      // https://leafletjs.com/reference.html#control-layers
+      L.control.layers(baseLayers, overlays).addTo(map);
+    </script>
+  </body>
+</html>
