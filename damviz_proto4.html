@@ -76,12 +76,12 @@
     const accessToken = "AAPTaI_o3_7Avd7QUw-Us0cgKwg..U1hHJcIf-ZkzA7syJ4FasQ1TCHYpOrgvqNO5tzXNGoud_TJ_a_IdHx65CJ70pyheF4X8E2juP9EPSbwp_soCFt0P0EAVGQW9LQExRjHkhPAQ1WIeO3RcQOAPBGnksjyt5bW9jHmStn5cEoMOAAeXh8Gy5RVtxi0yocax7PLDXpX8AwZykHLbZEiGktuAMJyLZO-lRL-aDyzkB0AUxIg0Ss4xQXrzcTclFKRKtNXk5xK4TJ6KOHkc0cGcAT1_K1GJab9w";
 
     // initialize the map.
-    const map = L.map("map", {
-        minZoom: 2
-    });
+    //const map = L.map("map", {
+    //    minZoom: 2
+    //});
 
     //map.setView([50, 0], 4);
-    map.setView([30.43, 78.44], 8);
+    //map.setView([30.43, 78.44], 8);
 
     //const basemapEnum = "arcgis/outdoor";
     //const basemapEnum = "arcgis/streets-relief/base";
@@ -89,9 +89,23 @@
     //const basemapEnum = "arcgis/topographic";
     //const basemapEnum = "arcgis/outdoor";
 
-    L.esri.Vector.vectorBasemapLayer(basemapEnum, {
+    //L.esri.Vector.vectorBasemapLayer(basemapEnum, {
+    //    token: accessToken
+    //}).addTo(map);
+
+    const esri = L.esri.Vector.vectorBasemapLayer(basemapEnum, {
         token: accessToken
-    }).addTo(map);
+    });
+
+    const map = L.map("map", {
+        center: [30.43, 78.44],
+        zoom: 8,
+        layers: [esri]
+    });
+
+    const baseMaps = {
+        "ESRI": esri
+    };
 
     // load dam data and display on map
     let StyleS = {
@@ -126,6 +140,8 @@
     L.geoJSON(tehri_fpl_LL_GeoJSONData, {
         style: StyleL
     }).addTo(map);
+
+      L.control.layers(baseMaps).addTo(map);
 
     </script>
 </body>
